@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiểm tra Lịch sử 12 - Mã đề 0802</title>
+<meta name="claude:search" content="Bài kiểm tra trắc nghiệm Lịch sử 12 cuối kỳ I gồm 24 câu chọn đáp án và 4 câu đúng sai. Người làm nộp bài để xem điểm thang 10 và đáp án. Quiz lịch sử Việt Nam, đề thi thử.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#e9edf2;--paper:#fff;--ink:#1b2233;--mut:#586178;--line:#d5dbe6;--pen:#1f46a0;--red:#c0261c;--ok:#dcf1e2;--no:#fbe0dd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141d;--paper:#181e2a;--ink:#e7eaf2;--mut:#9ea7bc;--line:#2d3649;--pen:#8fb0ff;--red:#ff7b6e;--ok:#1b4430;--no:#54241f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10141d;--paper:#181e2a;--ink:#e7eaf2;--mut:#9ea7bc;--line:#2d3649;--pen:#8fb0ff;--red:#ff7b6e;--ok:#1b4430;--no:#54241f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:720px;margin:auto;background:var(--paper);padding:20px 18px 110px}
+h1{font-size:1.35rem;line-height:1.35;margin:0 0 4px}
+h2{font-size:1.05rem;color:var(--pen);border-bottom:2px solid var(--pen);padding-bottom:6px;margin:32px 0 0}
+.mut{color:var(--mut);font-size:.88rem}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q p{margin:0 0 8px}
+label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+label input{margin-top:6px;accent-color:var(--pen)}
+label:has(:checked){border-color:var(--pen)}
+label.ok{background:var(--ok)}
+label.no{background:var(--no);border-color:var(--red)}
+blockquote{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid var(--line);font-style:italic}
+.st{margin-top:14px}
+.tf{display:flex;gap:8px}
+.note{color:var(--mut);font-size:.88rem;display:none}
+.done .note{display:block}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px}
+button{font:600 1rem "Be Vietnam Pro",system-ui,sans-serif;background:var(--pen);color:var(--paper);border:0;border-radius:6px;padding:10px 22px;cursor:pointer}
+#result{display:none;margin-top:20px;scroll-margin-top:16px}
+.grade{display:inline-block;color:var(--red);border:3px solid var(--red);border-radius:50%;padding:14px 26px;font-size:2.2rem;font-weight:700;transform:rotate(-5deg);margin-bottom:12px}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Kiểm tra cuối kỳ I, môn Lịch sử 12</h1>
+<div class="mut">Sở GD&amp;ĐT Vĩnh Long, năm học 2026 - 2027. Mã đề 0802, thời gian 45 phút.</div>
+<div id="result" aria-live="polite"></div>
+<div id="quiz"></div>
+</main>
+<footer><span id="count"></span><button id="btn">Nộp bài</button></footer>
+<script>
+const Q=[
+["Ở Việt Nam, trong giai đoạn từ 1951 – 1953, chủ trương nào sau đây của Chính phủ Việt Nam Dân chủ Cộng hòa tạo điều kiện phát triển sản xuất nông nghiệp?","Phát triển khoa học-kĩ thuật.|Xây dựng nền kinh tế thị trường.|Phát triển nền kinh tế tư bản, tư nhân.|Tiến hành cải cách ruộng đất.",3],
+["Địa phương tiêu biểu trong phong trào “Đồng khởi” ở miền Nam Việt Nam (1959 – 1960) là","Hà Nội.|Hải Phòng.|Cao Bằng.|Bến Tre.",3],
+["Một trong những mục tiêu của cuộc kháng chiến chống thực dân Pháp ở Nam Bộ Việt Nam năm 1945 là","tạo điều kiện giải phóng Bắc Lào.|làm chậm quá trình xâm lược của Pháp.|mở rộng căn cứ địa Việt Bắc.|khai thông biên giới Việt – Trung.",1],
+["Một trong những địa phương giành chính quyền ở tỉnh lị sớm nhất cả nước trong Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam là","Bắc Giang.|Tây Ninh.|Đồng Tháp.|Vĩnh Long.",0],
+["Một trong những điểm tương đồng về mục đích của Mỹ khi tiến hành chiến tranh phá hoại miền Bắc Việt Nam từ năm 1965 – 1968 và năm 1972 là","buộc Việt Nam ký hiệp định theo hướng có lợi cho Mỹ.|khống chế, hủy diệt đường Hồ Chí Minh trên biển.|phá hoại tiềm lực kinh tế, quốc phòng của miền Bắc.|buộc quân dân Việt Nam đầu hàng không điều kiện.",2],
+["Cuối năm 1947, quân dân Việt Nam giành thắng lợi trong chiến dịch","Huế - Đà Nẵng.|Hồ Chí Minh.|Tây Nguyên.|Việt Bắc.",3],
+["Quốc gia nào sau đây tham gia sáng lập Hiệp hội các quốc gia Đông Nam Á (ASEAN) năm 1967?","Pháp.|Thái Lan.|Nam Phi.|Áo.",1],
+["Nội dung nào sau đây phản ánh đúng và đầy đủ về bối cảnh lịch sử của cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam?","Thời cơ cách mạng đan xen lẫn nguy cơ.|Phát xít Nhật là kẻ thù nguy hiểm của cách mạng.|Phát xít Nhật đầu hàng quân Đồng minh.|Quân Đồng minh chưa kịp kéo vào Đông Dương.",0],
+["Nội dung nào sau đây là yếu tố chủ quan thuận lợi của nước Việt Nam Dân chủ Cộng hòa sau Cách mạng tháng Tám năm 1945?","Phong trào hòa bình dân chủ phát triển.|Nhân dân tin tưởng, gắn bó với chế độ mới.|Hệ thống xã hội chủ nghĩa đang hình thành.|Phong trào giải phóng dân tộc đang dâng cao.",1],
+["Năm 1975, quân dân Việt Nam giành được thắng lợi trong chiến dịch nào sau đây?","Tây Bắc.|Việt Bắc.|Biên Giới.|Hồ Chí Minh.",3],
+["Sau Hiệp định Giơ-ne-vơ năm 1954, cuộc đấu tranh chính trị hòa bình chống Mỹ - Diệm (1954 – 1958) của nhân dân miền Nam Việt Nam đã đạt được kết quả nào sau đây?","Đánh bại chiến lược “Chiến tranh cục bộ” của Mỹ.|Giữ gìn một phần lực lượng của cách mạng miền Nam.|Buộc Mỹ phải thi hành Hiệp định và rút quân về nước.|Giải phóng hoàn toàn miền Nam, thống nhất đất nước.",1],
+["Sự kiện nào sau đây đánh dấu chế độ phong kiến Việt Nam hoàn toàn sụp đổ?","Đảng Cộng sản Việt Nam ra đời.|Vua Bảo Đại tuyên bố thoái vị.|Chiến dịch Điện Biên Phủ thắng lợi.|Chiến dịch Hồ Chí Minh toàn thắng.",1],
+["Một trong những cực quyền lực trong trật tự thế giới đa cực hiện nay là","Cu-ba.|Việt Nam.|Lào.|Mỹ.",3],
+["Một trong những cường quốc Đồng minh dự Hội nghị I-an-ta (2/1945) là","Nhật Bản.|I-ta-li-a.|Liên Xô.|Đức.",2],
+["Lực lượng đông đảo nhất, giữ vai trò quyết định thắng lợi của Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam là lực lượng","tự vệ.|chính trị.|vũ trang.|quân sự.",1],
+["Tổ chức quốc tế nào sau đây được thành lập năm 1945?","Liên minh châu Âu.|Liên hợp quốc.|Tổ chức ASEAN.|Hội Quốc liên.",1],
+["Nước Việt Nam Dân chủ Cộng hòa được thành lập ngày 2/9/1945 thông qua sự kiện Chủ tịch Hồ Chí Minh","thành lập Mặt trận Việt Minh.|đọc Tuyên ngôn độc lập.|kí Tạm ước Việt – Pháp.|kêu gọi toàn quốc kháng chiến.",1],
+["Địa bàn tác chiến của Quân đội Việt Nam trong chiến dịch Hồ Chí Minh năm 1975 là","trung du.|rừng núi.|đô thị.|đồng bằng.",2],
+["Một trong những điểm tương đồng về mục tiêu mở các chiến dịch trong kháng chiến chống thực dân Pháp (1945 - 1954) của quân và dân Việt Nam là","giải phóng hoàn toàn miền Nam.|tiêu diệt bộ phận sinh lực quân Pháp.|xây dựng lực lượng cách mạng.|củng cố căn cứ địa Việt Bắc.",1],
+["Một trong những nguyên nhân thúc đẩy quân dân miền Nam Việt Nam phải tập trung lực lượng, binh khí kỹ thuật để giải phóng miền Nam trước mùa mưa năm 1975 là","nhằm tận dụng thời cơ chiến lược mới.|lo ngại Pháp quay trở lại xâm lược Việt Nam.|còn phải giúp giải phóng Lào và Cam-pu-chia.|nhận được viện trợ to lớn từ các nước Tây Âu.",0],
+["Trong cách mạng tháng Tám năm 1945, nhân dân Việt Nam nổi dậy giành chính quyền ở cả hai địa bàn chiến lược là","cao nguyên và trung du.|đồng bằng và rừng núi.|trung du và đồng bằng.|nông thôn và thành thị.",3],
+["Một trong những nội dung trong đường lối kháng chiến chống thực dân Pháp (1945 – 1954) của nhân dân Việt Nam là","kháng chiến toàn dân.|khởi nghĩa từng phần.|đánh nhanh, thắng nhanh.|kháng chiến toàn quân.",0],
+["Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân Việt Nam đã giành chính quyền từ tay","thực dân Anh.|phát xít Nhật.|đế quốc Mỹ.|thực dân Pháp.",1],
+["Nhận định nào sau đây là đúng về cuộc chiến tranh xâm lược Việt Nam của Mỹ (1954 – 1975)?","Mỹ đi từ thế bị động sang thế chủ động trên chiến trường.|Mỹ đi từ thất bại này sang thất bại khác nghiêm trọng hơn.|Đối tượng của Mỹ trong cuộc chiến luôn thua kém về mọi mặt.|Các chiến lược luôn sáng tạo do ưu thế tuyệt đối về chính trị.",1]];
+const T=[
+{p:"[...] Hà Nội khởi nghĩa sớm hơn một số tỉnh khác, nhất là các thành phố lớn như Huế, Sài Gòn, Đà Nẵng,... là do trong khi đang gấp rút chuẩn bị khởi nghĩa thì được tin: chiều ngày 17-8-1945, Tổng hội viên chức tổ chức một cuộc mít tinh lớn tại Quảng trường Nhà hát thành phố để ủng hộ Chính phủ bù nhìn thân Nhật, chống lại cuộc khởi nghĩa của Việt Minh, Thành uỷ chủ trương huy động ngay một lực lượng đông đảo quần chúng cứu quốc do các đội tự vệ và tuyên truyền xung phong làm nòng cốt để biến cuộc mít tinh của địch thành cuộc mít tinh của ta,... Cuộc mít tinh trở thành cuộc biểu tình tuần hành, trong đó có cả một số lính bảo an cũng hoà vào dòng người,...",
+s:"Nguyễn Quyết, Một ngày lịch sử, trích trong: Việt Nam trong thế kỉ XX, Tập 1, NXB Chính trị quốc gia, Hà Nội, 2001, tr.88 - tr.89",
+y:[["Theo đoạn tư liệu, Hà Nội khởi nghĩa sớm hơn một số tỉnh khác, nhất là các thành phố lớn như Huế, Sài Gòn, Đà Nẵng.",1],["Khởi nghĩa ở Hà Nội diễn ra và giành thắng lợi nhanh chóng với sự tham gia của đông đảo quần chúng nhân dân.",1],["Hà Nội khởi nghĩa thắng lợi có ý nghĩa quyết định đến thắng lợi của các cuộc khởi nghĩa ở các địa phương khác, báo hiệu Cách mạng tháng Tám thành công.",1,"Ý này dễ gây tranh luận, nên đối chiếu với đáp án của giáo viên."],["Cách mạng tháng Tám năm 1945 thành công để lại bài học về phương pháp cách mạng, về kết hợp đấu tranh chính trị và vũ trang.",1]]},
+{p:"[Nói về thắng lợi của Cách mạng tháng Tám năm 1945], Chủ tịch Hồ Chí Minh đã viết: “Vì sao có cuộc thắng lợi đó? Một phần là vì tình hình quốc tế thuận tiện cho ta. Nhất là vì lực lượng của cuộc toàn dân đoàn kết. Tất cả các dân tộc, các giai cấp, các địa phương, các tôn giáo đều nổi dậy theo lá cờ Việt Minh để tranh lại quyền độc lập cho Tổ quốc. Lực lượng toàn dân là lực lượng vĩ đại hơn hết. Không ai thắng được lực lượng đó”.",
+s:"Hồ Chí Minh Toàn tập, Tập 4, NXB Chính trị quốc gia, Hà Nội, 2011, tr.19",
+y:[["Theo đoạn tư liệu, lực lượng toàn dân là lực lượng vĩ đại hơn hết, quyết định thắng lợi của cách mạng.",1],["Cách mạng tháng Tám năm 1945 thành công là kết quả của sự kết hợp giữa nhân tố chủ quan và khách quan, trong đó nhân tố chủ quan giữ vai trò quyết định.",1],["Cách mạng tháng Tám năm 1945 đã vận dụng tốt nghệ thuật chớp thời cơ, nổi dậy giành chính quyền trước khi quân đồng minh vào Đông Dương.",1],["Khối đại đoàn kết của dân tộc Việt Nam bắt đầu hình thành từ khi Đảng Cộng sản Việt Nam được thành lập và phát triển lên đỉnh cao nhất là trong Cách mạng tháng Tám năm 1945.",0,"Truyền thống đoàn kết đã hình thành từ lâu trong lịch sử dân tộc."]]},
+{p:"[...] Chiều 7-5 [1954] ở Điện Biên Phủ trời rất đẹp, khi kết thúc trận đánh nắng vàng vẫn còn chiếu sáng trên khắp thung lũng. Lính Pháp, lính lê dương, và nhất là lính da đen An-giê-ri, Ma-rốc, Xê-nê-gan...ra hàng với thái độ rất vui mừng vì sống sót. Họ vừa reo to, vừa vẫy mạnh những mảnh vải trắng trên tay. Khoảng mấy trăm lính Pháp, lính thuộc địa hàng tháng nay đào ngũ bằng cách trốn trại...nay thấy chiến tranh đã kết thúc, cũng chạy ùa ra, reo mừng, hô lớn “Phi-ni la ghe” (Chiến tranh hết rồi!).",
+s:"Lê Kim, Trận Điện Biên Phủ nhìn từ hai phía, NXB Thanh Niên, Hà Nội, 1994, tr.128 – tr.129",
+y:[["Theo tư liệu, chiến dịch lịch sử Điện Biên Phủ toàn thắng đã làm phá sản hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp.",0,"Kế hoạch này đã phá sản từ chiến dịch Việt Bắc 1947, tư liệu cũng không đề cập."],["Chiến dịch Điện Biên Phủ thắng lợi đã đập tan hoàn toàn kế hoạch Nava, nỗ lực quân sự cao nhất và cuối cùng của Pháp, làm xoay chuyển cục diện chiến tranh Đông Dương.",1],["Thắng lợi của chiến dịch Điện Biên Phủ đã cổ vũ và ảnh hưởng sâu sắc đến phong trào giải phóng dân tộc trên thế giới, nhất là ở châu Phi.",1],["Chiến thắng Điện Biên Phủ là minh chứng điển hình cho sức mạnh đại đoàn kết của dân tộc Việt Nam, đồng thời cũng chứng minh cho chân lý của thời đại.",1]]},
+{p:"Bộ Chính trị đề ra kế hoạch 2 năm, nhưng lại nhấn mạnh “cả năm 1975 là thời cơ” và chỉ rõ “Nếu thời cơ đến vào đầu hoặc cuối 1975 thì lập tức giải phóng miền Nam trong năm 1975”. Bộ Chính trị cũng nhấn mạnh sự cần thiết phải tranh thủ thời cơ thực hiện “tổng công kích - tổng khởi nghĩa”, phải đánh thắng nhanh để đỡ thiệt hại về người và của cho nhân dân, giữ gìn tốt cơ sở kinh tế, công trình văn hóa...giảm bớt sự tàn phá của chiến tranh.",
+s:"Lê Mậu Hãn (Chủ biên), Đại cương Lịch sử Việt Nam, Tập III, NXB Giáo dục, Hà Nội, 2000, tr.261",
+y:[["Đoạn tư liệu thể hiện quyết tâm của Bộ Chính trị trong việc đề ra chủ trương, kế hoạch giải phóng miền Nam.",1],["Kế hoạch giải phóng miền Nam của Bộ Chính trị cho thấy sự nhân văn trong quan điểm chỉ đạo, qua đó hạn chế tối đa thiệt hại, tàn phá của chiến tranh.",1],["Kháng chiến chống Mỹ, cứu nước thắng lợi là chiến công vĩ đại nhất của thế giới trong thế kỉ XX, là một sự kiện có tầm quan trọng quốc tế to lớn và tính thời đại sâu sắc.",0,"Đánh giá đúng là “một chiến công vĩ đại”, không phải “vĩ đại nhất của thế giới”."],["Điểm tương đồng về phương châm tác chiến của cuộc Tổng tiến công và nổi dậy Xuân 1975 và chiến dịch Điện Biên Phủ năm 1954 là “đánh nhanh, thắng nhanh”.",0,"Điện Biên Phủ thực hiện phương châm “đánh chắc, tiến chắc”."]]}];
+const L="ABCD",$=id=>document.getElementById(id),btn=$("btn");
+const opt=(n,v,t)=>`<label><input type="radio" name="${n}" value="${v}"><span>${t}</span></label>`;
+function render(){
+  $("quiz").innerHTML="<h2>Phần I. Chọn một phương án (mỗi câu 0,25 điểm)</h2>"
+  +Q.map((q,i)=>`<div class="q"><p><b>Câu ${i+1}.</b> ${q[0]}</p>${q[1].split("|").map((t,j)=>opt("q"+i,j,L[j]+". "+t)).join("")}</div>`).join("")
+  +"<h2>Phần II. Đúng hoặc sai (mỗi câu tối đa 1 điểm)</h2><p class='mut'>Đúng 1, 2, 3, 4 ý trong một câu được 0,1 - 0,25 - 0,5 - 1 điểm.</p>"
+  +T.map((t,i)=>`<div class="q"><p><b>Câu ${i+1}.</b> Cho đoạn tư liệu sau đây:</p><blockquote>“${t.p}”</blockquote><div class="mut">(${t.s})</div>${t.y.map((y,j)=>`<div class="st"><p><b>${"abcd"[j]})</b> ${y[0]}</p><div class="tf">${opt(`t${i}_${j}`,1,"Đúng")}${opt(`t${i}_${j}`,0,"Sai")}</div>${y[2]?`<div class="note">${y[2]}</div>`:""}</div>`).join("")}</div>`).join("");
+  $("result").style.display="none";$("quiz").className="";btn.textContent="Nộp bài";done=warned=false;count();
+}
+let done,warned;
+const answered=()=>document.querySelectorAll("#quiz input:checked").length;
+function count(){$("count").textContent=`Đã làm ${answered()}/40 ý`}
+function mark(n,key){
+  let right=false;
+  document.querySelectorAll(`input[name="${n}"]`).forEach(x=>{
+    x.disabled=true;
+    const good=+x.value===key;
+    if(good)x.parentNode.classList.add("ok");
+    if(x.checked){if(good)right=true;else x.parentNode.classList.add("no")}
+  });
+  return right;
+}
+const fmt=n=>n.toFixed(2).replace(".",",");
+function grade(){
+  let c1=0,c2=0,s2=0;
+  Q.forEach((q,i)=>{if(mark("q"+i,q[2]))c1++});
+  T.forEach((t,i)=>{let n=0;t.y.forEach((y,j)=>{if(mark(`t${i}_${j}`,y[1]))n++});c2+=n;s2+=[0,.1,.25,.5,1][n]});
+  const total=c1*.25+s2;
+  $("result").innerHTML=`<div class="grade">${fmt(total)}</div><div>Phần I: đúng ${c1}/24 câu, được ${fmt(c1*.25)} điểm.<br>Phần II: đúng ${c2}/16 ý, được ${fmt(s2)} điểm.</div>
+  <p><b>Đáp án phần I:</b> ${Q.map((q,i)=>(i+1)+L[q[2]]).join(", ")}</p>
+  <p><b>Đáp án phần II:</b><br>${T.map((t,i)=>`Câu ${i+1}: ${t.y.map((y,j)=>"abcd"[j]+" "+(y[1]?"Đ":"S")).join(", ")}`).join("<br>")}</p>
+  <p class="mut">Đáp án do AI soạn, không phải đáp án chính thức của Sở. Ô màu xanh bên dưới là đáp án đúng.</p>`;
+  $("result").style.display="block";$("quiz").className="done";
+  done=true;btn.textContent="Làm lại";$("count").textContent=`Điểm: ${fmt(total)}/10`;
+  $("result").scrollIntoView();
+}
+$("quiz").addEventListener("change",()=>{warned=false;btn.textContent="Nộp bài";count()});
+btn.onclick=()=>{
+  if(done){render();scrollTo(0,0);return}
+  const left=40-answered();
+  if(left&&!warned){warned=true;$("count").textContent=`Còn ${left} ý chưa làm`;btn.textContent="Vẫn nộp bài";return}
+  grade();
+};
+render();
+</script>
+</body>
+</html>
